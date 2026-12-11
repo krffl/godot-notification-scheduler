@@ -3,7 +3,7 @@
 //
 
 #import "nsp_service.h"
-#import "godot_app_delegate.h"
+#import "godot_app_delegate_apple_embedded.h"
 #import "notification_scheduler_plugin.h"
 #import <UserNotifications/UserNotifications.h>
 
@@ -11,13 +11,13 @@ struct NSPServiceInitializer {
 	NSPServiceInitializer() {
 		// Skip Godot's application-delegate registration when running under XCTest.
 		// In the test environment, no Godot engine is running: registering with
-		// GDTApplicationDelegate is unnecessary and may crash because Godot's engine
+		// GDTAppDelegate is unnecessary and may crash because Godot's engine
 		// singletons (ClassDB, ObjectDB) have not been initialised by Main::setup().
 		// NSPService is still accessible via +shared from test code as needed.
 		if (NSClassFromString(@"XCTestCase") != nil) {
 			return;
 		}
-		[GDTApplicationDelegate addService:[NSPService shared]];
+		[GDTAppDelegate addService:[NSPService shared]];
 	}
 };
 static NSPServiceInitializer initializer;
